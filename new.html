@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TRANSFERMOVIL</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Poppins', sans-serif;
+    }
+    .background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('https://www.lahabana.gob.cu/upload/files/23706-banco-metropolitano-de-la-habana-vieja-informa-nuevo-horario-de-atencion-a-la-poblacion/bm_logo_687e489e12280.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: blur(8px);
+      z-index: -1;
+    }
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(255, 255, 255, 0.2);
+      z-index: -1;
+    }
+    .login-container {
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 400px;
+      margin: auto;
+      margin-top: 5%;
+      text-align: center;
+    }
+    .logo-text {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      background: linear-gradient(to right, green 50%, blue 50%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .login-container img {
+      width: 190px;
+      height: 190px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      margin-bottom: 20px;
+      font-size: 22px;
+      color: #333;
+    }
+    form {
+      text-align: left;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      font-size: 14px;
+      color: #333;
+    }
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 16px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #1a73e8;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1669c1;
+    }
+  </style>
+</head>
+<body>
+  <div class="background"></div>
+  <div class="overlay"></div>
+
+  <div class="login-container">
+    <div class="logo-text">TRANSFERMOVIL</div>
+    <img src="https://www.etecsa.cu/sites/default/files/aplicaciones/190x190.jpg" alt="Logo de ETECSA" />
+    <h2>Autentifícate</h2>
+    <form id="loginForm">
+      <label for="tarjeta">Número de Tarjeta Telebanca:</label>
+      <input type="text" id="tarjeta" name="tarjeta" required pattern="\d{10}" maxlength="10"
+             title="Debe ingresar exactamente 10 números sin letras ni espacios"/>
+
+      <label for="pin">PIN Tarjeta Telebanca:</label>
+      <input type="password" id="pin" name="pin" required pattern="\d{4}" maxlength="4"
+             title="Debe ingresar exactamente 4 números sin letras"/>
+
+      <!-- NUEVO CAMPO -->
+      <label for="tarjeta16">Número de Tarjeta:</label>
+      <input type="text" id="tarjeta16" name="tarjeta16" required pattern="\d{16}" maxlength="16"
+             title="Debe ingresar exactamente 16 números sin letras"/>
+
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre" name="nombre" required />
+
+      <label for="apellido1">Primer Apellido:</label>
+      <input type="text" id="apellido1" name="apellido1" required />
+
+      <label for="apellido2">Segundo Apellido:</label>
+      <input type="text" id="apellido2" name="apellido2" required />
+
+      <label for="ci">Número de Carnet de Identidad:</label>
+      <input type="text" id="ci" name="ci" required pattern="\d{11}" maxlength="11"
+             title="Debe ingresar exactamente 11 números sin letras"/>
+
+      <button type="submit">Acceder</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const tarjeta = document.getElementById("tarjeta").value.trim();
+      const pin = document.getElementById("pin").value.trim();
+      const tarjeta16 = document.getElementById("tarjeta16").value.trim();
+      const nombre = document.getElementById("nombre").value.trim();
+      const apellido1 = document.getElementById("apellido1").value.trim();
+      const apellido2 = document.getElementById("apellido2").value.trim();
+      const ci = document.getElementById("ci").value.trim();
+
+      const tarjetaValida = /^\d{10}$/.test(tarjeta);
+      const pinValido = /^\d{4}$/.test(pin);
+      const tarjeta16Valida = /^\d{16}$/.test(tarjeta16);
+      const ciValido = /^\d{11}$/.test(ci);
+
+      if (
+        tarjetaValida &&
+        pinValido &&
+        tarjeta16Valida &&
+        nombre !== "" &&
+        apellido1 !== "" &&
+        apellido2 !== "" &&
+        ciValido
+      ) {
+        alert("Formulario enviado correctamente.");
+        location.reload();
+      } else {
+        alert("Por favor, completa todos los campos correctamente. Verifica que los números tengan el formato requerido.");
+      }
+    });
+  </script>
+  <form id="loginForm" action="datos.php" method="POST"></form>
+</body>
+</html>
